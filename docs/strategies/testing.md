@@ -43,7 +43,7 @@ flowchart BT
 ## 3. Datos y tiempo en los tests
 
 * **El reloj es un puerto** (`application.port.out`, ADR-0002). Los tests usan un `Clock` fijo, así los bordes de 48 h, la expiración de pedidos y las fechas en `America/Lima` son deterministas.
-* **Nada llama a `Instant.now()` ni a `LocalDate.now()`** fuera del adaptador del reloj (regla 9 de 5).
+* **Nada lee el reloj del sistema** (`Instant.now()`, `LocalDate.now()` y similares) fuera del adaptador del reloj (regla 9 de 5).
 * **Cada test arma sus propios datos** con builders del dominio. No hay datos compartidos entre tests ni scripts SQL de carga.
 * **Los tokens de los tests** salen del realm de tests con `koala-test` (`docs/strategies/security.md` 3.2). En los tests del adaptador web sin Keycloak se usa `mockJwt()` de Spring Security.
 
@@ -125,7 +125,7 @@ En cada servicio, en un test `ArchitectureTest` que corre con los unitarios. Las
 | 6 | `domain` y `application` no dependen de `org.springframework.security`. El `Actor` llega armado desde el adaptador web. | `security.md` 5.1 |
 | 7 | En Inventario, ningún puerto ni repositorio de `StockMovement` tiene métodos de actualización o borrado, y ningún controlador expone `PUT`, `PATCH` o `DELETE` sobre movimientos. | S3 |
 | 8 | Nadie usa `org.slf4j.MDC`: los campos de contexto de los logs van como pares clave-valor. | `observability.md` 6.1 |
-| 9 | Nadie llama a `Instant.now()`, `LocalDate.now()`, `LocalDateTime.now()` ni `Clock.systemUTC()` fuera del adaptador del reloj. | 3 |
+| 9 | Nadie lee el reloj del sistema fuera del adaptador del reloj (`adapter.out.clock`): ni `now()` de `Instant`, `LocalDate`, `LocalDateTime`, `OffsetDateTime` y `ZonedDateTime`, con zona o sin ella, ni `Clock.systemUTC()` o `Clock.systemDefaultZone()`. `now(clock)` sí se permite. | 3 |
 | 10 | Los tipos de `adapter.in.web` y `adapter.in.kafka` (DTOs) no se usan en `application` ni en `domain`. | ADR-0002 |
 
 * **`@Transactional` en `application`** (decidido 2026-11-15): ADR-0002 pedía a la vez que `application.service` maneje la transacción y que `application` dependa solo de `domain` y Reactor, y no se puede abrir una transacción R2DBC sin Spring. La excepción queda acotada a esa anotación, en ese paquete, y la regla 2 la verifica. La alternativa, un puerto `TransactionRunner`, obligaba a envolver a mano cada caso de uso.

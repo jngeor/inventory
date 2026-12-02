@@ -17,6 +17,8 @@ Esquema físico de las bases de cada microservicio. Traduce los agregados de `do
 
 Una base y un usuario por servicio (ADR-0003). Ningún servicio lee la base de otro.
 
+Todos los servicios usan **PostgreSQL 18** (decidido 2026-12-01), y los tests de integración levantan la misma versión (`postgres:18-alpine`). La 19 se descartó por ahora: Debezium tarda en soportar cada versión nueva, e Inventario y Órdenes dependen de él para el outbox. Subir de versión es una decisión explícita para todos los servicios a la vez.
+
 ## 2. Convenciones de PostgreSQL
 
 ### 2.1 Nombres

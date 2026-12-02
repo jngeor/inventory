@@ -53,6 +53,7 @@ Cada ADR registra una decisión importante: el contexto, lo decidido, las altern
 | [0026](0026-acceso-controlado-a-kafka.md) | Acceso controlado a Kafka en vez de tokens en los eventos | Aceptado | 2026-11-15 |
 | [0027](0027-agent-de-opentelemetry-y-alertas-en-grafana.md) | Agent de OpenTelemetry para instrumentar y alertas gestionadas por Grafana | Aceptado | 2026-11-15 |
 | [0028](0028-tests-de-contrato-contra-los-yaml.md) | Los tests de contrato validan contra los YAML de `docs/api/` | Aceptado | 2026-11-15 |
+| [0029](0029-puertos-y-direcciones-por-entorno.md) | Puertos fijos en el contenedor y direcciones por entorno | Aceptado | 2026-12-01 |
 
 ### Pendientes
 

@@ -1,0 +1,12 @@
+# Test profile. application.yml has no defaults for its environment variables, and Spring Boot
+# reads spring.r2dbc.url before Testcontainers hands in the real connection, so the variables need
+# a value. These are placeholders: the database comes from PostgresTestcontainer
+# (@ServiceConnection) and tokens from a mocked decoder or the test realm. If a test ever connects
+# to one of these addresses, the service connection is not being applied.
+CATALOG_DB_HOST: not-used-in-tests.invalid
+CATALOG_DB_PORT: 5432
+CATALOG_DB_NAME: not-used-in-tests
+CATALOG_DB_USER: not-used-in-tests
+CATALOG_DB_PASSWORD: not-used-in-tests
+KEYCLOAK_ISSUER_URI: http://keycloak.invalid/realms/koala
+KEYCLOAK_JWK_SET_URI: http://keycloak.invalid/realms/koala/protocol/openid-connect/certs

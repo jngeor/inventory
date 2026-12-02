@@ -52,6 +52,8 @@ inventory/
 └── .env.example
 ```
 
+* **Coordenadas Maven**: el groupId es `pe.koala` y el artifactId de cada módulo es el nombre de su carpeta (`pe.koala:catalog`). El POM padre es `pe.koala:koala-parent`.
+* **Paquete raíz de cada servicio**: `pe.koala.<módulo>` (`pe.koala.catalog`). Las reglas de ArchUnit se escriben sobre él.
 * **Dentro de cada servicio**, los paquetes siguen ADR-0002 y `docs/architecture/c4-model.md` nivel 3. Las migraciones de Flyway viven en el módulo del servicio (ADR-0020).
 * **Ningún módulo depende de otro**, `e2e` incluido: solo de los contratos y de las imágenes (ADR-0018).
 * **La estructura de `deploy/k8s/`** (Helm o Kustomize) se decide cuando se arme el despliegue en kind.
